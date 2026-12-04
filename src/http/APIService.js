@@ -1,6 +1,6 @@
 import axios from 'axios';
-// Change the API_URL to the correct location of the backend API before deploying the app
-const API_URL = 'https://BuddhaJon.pythonanywhere.com/'; /* 'http://localhost:8000' http://127.0.0.1:8000/ or  'http://yourPythonAnywhereName.pythonanywhere.com/'*/
+// An empty base resolves API paths at the root of the frontend's origin.
+const API_URL = (process.env.VUE_APP_API_BASE_URL || '').replace(/\/+$/, '');
 
   export class APIService {
     constructor() {
@@ -54,7 +54,7 @@ const API_URL = 'https://BuddhaJon.pythonanywhere.com/'; /* 'http://localhost:80
    }
      
     getInvestmentList() {
-        const url = `${API_URL}/api/investments`;
+        const url = `${API_URL}/api/investments/`;
         let jwtToken = localStorage.getItem('access');
         const headers = {Authorization: `JWT ${jwtToken}`};
         return axios.get(url,  {headers: headers});
@@ -102,7 +102,7 @@ const API_URL = 'https://BuddhaJon.pythonanywhere.com/'; /* 'http://localhost:80
   }
 
   getStock(stockId) {
-    const url = `${API_URL}/api/stocks/${stockId}/`;
+    const url = `${API_URL}/api/stocks/${stockId}`;
     let jwtToken = localStorage.getItem('access');
     const headers = { Authorization: `JWT ${jwtToken}` };
     return axios.get(url, { headers: headers });
@@ -116,14 +116,14 @@ const API_URL = 'https://BuddhaJon.pythonanywhere.com/'; /* 'http://localhost:80
   }
 
   updateStock(stock) {
-    const url = `${API_URL}/api/stocks/${stock.pk}/`;
+    const url = `${API_URL}/api/stocks/${stock.pk}`;
     let jwtToken = localStorage.getItem('access');
     const headers = { Authorization: `JWT ${jwtToken}` };
     return axios.put(url, stock, { headers: headers });
   }
 
   deleteStock(stockId) {
-    const url = `${API_URL}/api/stocks/${stockId}/`;
+    const url = `${API_URL}/api/stocks/${stockId}`;
     let jwtToken = localStorage.getItem('access');
     const headers = { Authorization: `JWT ${jwtToken}` };
     return axios.delete(url, { headers: headers });
