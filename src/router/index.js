@@ -1,12 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '@/components/Home.vue'
 import Auth from '@/components/Auth.vue'
-import Register from '@/components/Register'
-import CustomerList from '@/components/CustomerList'
-import CustomerCreate from '@/components/CustomerCreate'
-import MyCustomerList from '@/components/MyCustomerList'
-import InvestmentList from '@/components/InvestmentList'
-import InvestmentCreate from '@/components/InvestmentCreate'
+import Register from '@/components/Register.vue'
+import CustomerList from '@/components/CustomerList.vue'
+import CustomerCreate from '@/components/CustomerCreate.vue'
+import MyCustomerList from '@/components/MyCustomerList.vue'
+import InvestmentList from '@/components/InvestmentList.vue'
+import InvestmentCreate from '@/components/InvestmentCreate.vue'
 import StockCreate from "@/components/StockCreate.vue";
 import StockList from "@/components/StockList.vue";
 
@@ -89,7 +89,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes
 })
 
