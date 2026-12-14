@@ -70,7 +70,7 @@
     </div>
   </div>
   </template>
-  
+
   <script>
   import router from '../router';
   import { APIService } from "../http/APIService";
@@ -111,10 +111,8 @@
             .authenticateLogin(this.credentials)
             .then((response) => {
                 const access = response.data.access
-                const refresh = response.data.refresh
   
                 localStorage.setItem("access", access)
-                localStorage.setItem("refresh",refresh)
                 localStorage.setItem("isAuthenticated", true)
                 localStorage.setItem("log_user", JSON.stringify(this.credentials.username))
         
@@ -136,4 +134,3 @@
     }
   }
   </script>
-  

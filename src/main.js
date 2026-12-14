@@ -2,7 +2,6 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import store from './store'
-import axios from 'axios'
 import "bootstrap/dist/css/bootstrap.min.css"
 import "bootstrap"
 // import the fontawesome icons
@@ -12,4 +11,7 @@ import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 library.add(faTrash, faPencil, faPlus);
 
-createApp(App).use(store, axios).use(router).component("font-awesome-icon", FontAwesomeIcon).mount('#app')
+// Older builds stored an unused refresh token. Remove it on first load.
+localStorage.removeItem('refresh')
+
+createApp(App).use(store).use(router).component("font-awesome-icon", FontAwesomeIcon).mount('#app')
